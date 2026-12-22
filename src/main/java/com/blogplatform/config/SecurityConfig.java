@@ -87,6 +87,7 @@ public class SecurityConfig {
                     .requestMatchers("/api/v1/auth/**").permitAll()
                     .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                     .requestMatchers("/actuator/health").permitAll()
+                    .requestMatchers("/api/health").permitAll()
                     // Public reads
                     .requestMatchers("GET", "/api/v1/posts/**").permitAll()
                     .requestMatchers("GET", "/api/v1/categories/**").permitAll()
