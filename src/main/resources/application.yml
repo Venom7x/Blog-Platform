@@ -1,5 +1,5 @@
-Server:
-  port: 8080
+server:
+  port: ${PORT:8080}
   error:
     include-message: always
     include-binding-errors: always
@@ -9,9 +9,9 @@ spring:
     name: blogging-platform
 
   datasource:
-    url: jdbc:mysql://mysql-9232921-blog-platform.l.aivencloud.com:12277/blog_platform?sslMode=REQUIRED
-    username: ${username}
-    password: ${password}
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslMode=VERIFY_IDENTITY&useSSL=true&enabledTLSProtocols=TLSv1.2,TLSv1.3
+    username: ${DB_USER}
+    password: ${DB_PASS}
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 10
@@ -22,7 +22,8 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
     properties:
       hibernate:
         format_sql: true
